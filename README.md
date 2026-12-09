@@ -115,7 +115,7 @@ If anything is missing, the line is marked `[MISSING]` together with an install 
     - `--file <path>`: Use a custom schedule file (defaults to the XDG config path described below).
     - `--check`: Verify that `rec_radiko_ts.sh` and the required runtime tools (`ffmpeg`, `curl`, `xmllint`) are installed, then exit. Returns `0` when everything is found and `1` otherwise.
 
-    Recorded files are saved in the `output/` directory as `{YYYYMMDDHHMMSS}-{stationID}-{programName}.m4a`.
+    Recorded files are saved in the `output/` directory as `{stationID} - {programName} - {YYYYMMDDHHMMSS}.m4a`.
 
 ## Schedule File Configuration
 

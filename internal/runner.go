@@ -16,7 +16,7 @@ func ExecuteJob(rec Recorder, entry ScheduleEntry, pastTime time.Time, outputDir
 
 	programName := resolveProgramName(entry)
 
-	outputFileName := fmt.Sprintf("%s-%s-%s.m4a", pastTime.Format("20060102150405"), entry.StationID, programName)
+	outputFileName := fmt.Sprintf("%s - %s - %s.m4a", entry.StationID, programName, pastTime.Format("20060102150405"))
 	outputFilePath := filepath.Join(outputDir, outputFileName)
 
 	if _, err := os.Stat(outputFilePath); err == nil {

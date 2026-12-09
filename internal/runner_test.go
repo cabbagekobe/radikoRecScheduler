@@ -64,7 +64,7 @@ func TestExecuteJob_SuccessBuildsURLAndOutputPath(t *testing.T) {
 	}
 
 	// With the program guide stubbed to error, the fallback is entry.ProgramName.
-	wantOutput := filepath.Join(tempOutputDir, "20260112010000-ST1-Test Program.m4a")
+	wantOutput := filepath.Join(tempOutputDir, "ST1 - Test Program - 20260112010000.m4a")
 	if rec.GotOutput != wantOutput {
 		t.Errorf("outputPath = %q, want %q", rec.GotOutput, wantOutput)
 	}
@@ -101,7 +101,7 @@ func TestExecuteJob_UsesProgramTitleFromGuideWhenAvailable(t *testing.T) {
 		t.Fatalf("ExecuteJob returned unexpected error: %v", err)
 	}
 
-	wantOutput := filepath.Join(tempOutputDir, "20260112010000-ST1-Looked Up Title.m4a")
+	wantOutput := filepath.Join(tempOutputDir, "ST1 - Looked Up Title - 20260112010000.m4a")
 	if rec.GotOutput != wantOutput {
 		t.Errorf("outputPath = %q, want %q", rec.GotOutput, wantOutput)
 	}
@@ -119,7 +119,7 @@ func TestExecuteJob_SkipsWhenOutputFileExists(t *testing.T) {
 		StationID:   "ST1",
 	}
 
-	fallbackName := fmt.Sprintf("%s-%s-%s.m4a", pastTime.Format("20060102150405"), entry.StationID, entry.ProgramName)
+	fallbackName := fmt.Sprintf("%s - %s - %s.m4a", entry.StationID, entry.ProgramName, pastTime.Format("20060102150405"))
 	if err := os.WriteFile(filepath.Join(tempOutputDir, fallbackName), []byte("EXISTING"), 0644); err != nil {
 		t.Fatalf("setup: %v", err)
 	}
